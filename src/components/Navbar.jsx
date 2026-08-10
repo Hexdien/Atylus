@@ -20,6 +20,7 @@ export default function Navbar() {
 
   return (
     <nav
+      className={`navbar ${scrolled ? 'is-scrolled' : ''}`}
       style={{
         position: 'fixed',
         top: 0,
@@ -38,11 +39,12 @@ export default function Navbar() {
       }}
     >
       {/* Logo */}
-      <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
-        <img 
+      <a href="#" className="navbar-logo-link" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+        <img
           src={logoUrl}
-          alt="Atylus Consultoria & Sistemas" 
-          style={{ height: '40px' }}
+          alt="Atylus Consultoria & Sistemas"
+          className="navbar-logo"
+          style={{ height: '40px', maxWidth: 'none' }}
         />
       </a>
 
@@ -57,12 +59,12 @@ export default function Navbar() {
               fontSize: '1.125rem',
               fontWeight: 400,
               letterSpacing: '0.08em',
-              color: 'var(--color-muted)',
+              color: scrolled ? 'var(--color-muted)' : '#faf6f0',
               textDecoration: 'none',
               transition: 'color 0.2s',
             }}
-            onMouseEnter={e => e.target.style.color = 'var(--color-ink)'}
-            onMouseLeave={e => e.target.style.color = 'var(--color-muted)'}
+            onMouseEnter={e => e.target.style.color = scrolled ? 'var(--color-ink)' : '#ffffff'}
+            onMouseLeave={e => e.target.style.color = scrolled ? 'var(--color-muted)' : '#faf6f0'}
           >
             {l.label}
           </a>
@@ -111,9 +113,20 @@ export default function Navbar() {
         @media (max-width: 768px) {
           .hidden-mobile { display: none !important; }
           .mobile-only { display: block !important; }
+          .navbar { padding: 0 18px !important; }
+          .navbar-logo { height: 32px !important; }
         }
         @media (min-width: 769px) {
           .mobile-only { display: none !important; }
+          .navbar:not(.is-scrolled) .navbar-logo-link {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 10px 20px;
+            border-radius: 999px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+          }
         }
       `}</style>
     </nav>

@@ -97,18 +97,48 @@ export default function Services() {
       { threshold: 0.15 }
     )
     if (headerRef.current) revealObserver.observe(headerRef.current)
+    return () => revealObserver.disconnect()
+  }, [])
 
-    const activeObserver = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) setActive(Number(entry.target.dataset.index))
-      }),
-      { threshold: 0.5 }
-    )
-    triggerRefs.current.forEach(r => r && activeObserver.observe(r))
+  // Direct scroll-position based active-index calculation — robust against
+  // fast/large scroll jumps skipping over short trigger zones (unlike a
+  // threshold-based IntersectionObserver, which can miss a crossing entirely
+  // if the target enters and exits the threshold between two checked frames).
+  useEffect(() => {
+    let ticking = false
 
+    const update = () => {
+      ticking = false
+      if (!triggerRefs.current.length) return
+      const viewportCenter = window.innerHeight / 2
+      let closest = 0
+      let closestDist = Infinity
+      triggerRefs.current.forEach((el, i) => {
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const center = rect.top + rect.height / 2
+        const dist = Math.abs(center - viewportCenter)
+        if (dist < closestDist) {
+          closestDist = dist
+          closest = i
+        }
+      })
+      setActive(prev => (prev === closest ? prev : closest))
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
     return () => {
-      revealObserver.disconnect()
-      activeObserver.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
   }, [])
 
@@ -158,19 +188,19 @@ export default function Services() {
             </h2>
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 'x-large', fontWeight: 300, color: '#7a7068', maxWidth: '320px', lineHeight: 1.8 }}>
-            Cada frente resolve um gargalo real do seu negócio — com resultado que aparece no caixa.
+            Cada frente resolve um gargalo real do seu empreendimento. O resultado se reflete diretamente no rendimento.
           </p>
         </div>
       </div>
 
       {/* Desktop / tablet: sticky scrollytelling track */}
-      <div className="svc-track" style={{ position: 'relative', height: `${services.length * 100}vh` }}>
+      <div className="svc-track" style={{ position: 'relative', height: `${services.length * 65}vh` }}>
         {services.map((s, i) => (
           <div
             key={s.key}
             ref={el => triggerRefs.current[i] = el}
             data-index={i}
-            style={{ position: 'absolute', top: `${i * 100}vh`, left: 0, width: '100%', height: '100vh', pointerEvents: 'none' }}
+            style={{ position: 'absolute', top: `${i * 65}vh`, left: 0, width: '100%', height: '65vh', pointerEvents: 'none' }}
           />
         ))}
 
@@ -223,6 +253,10 @@ export default function Services() {
               </div>
             </div>
           </div>
+
+          {active < services.length - 1 && (
+            <p className="svc-scroll-hint">role para continuar ↓</p>
+          )}
         </div>
       </div>
 
@@ -283,7 +317,7 @@ export default function Services() {
           --svc-text-muted: rgba(250,246,240,0.72);
           --svc-accent: #5fa8f0;
           --svc-accent-soft: rgba(95,168,240,0.15);
-          background: radial-gradient(ellipse 140% 100% at 50% 0%, rgba(1,88,173,0.16), transparent 72%), linear-gradient(180deg, #4a2f22 0%, #8a6440 100%);
+          background: #062b5c;
         }
 
         .svc-bg-layer { position: absolute; inset: 0; pointer-events: none; }
@@ -375,7 +409,7 @@ export default function Services() {
           position: absolute;
           inset: 0;
           pointer-events: none;
-          background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.12), transparent 42%);
+          background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.08), transparent 28%);
         }
 
         .svc-layout {
@@ -483,6 +517,24 @@ export default function Services() {
         }
         .svc-cta:hover { gap: 14px; }
 
+        .svc-scroll-hint {
+          position: absolute;
+          bottom: 28px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-family: var(--font-body);
+          font-size: 0.72rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--svc-text-muted);
+          opacity: 0.7;
+          animation: svcScrollHint 2.4s ease-in-out infinite;
+        }
+        @keyframes svcScrollHint {
+          0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+          50% { opacity: 0.8; transform: translateX(-50%) translateY(6px); }
+        }
+
         .svc-mobile { display: none; }
 
         @media (max-width: 960px) {
@@ -510,7 +562,7 @@ export default function Services() {
 
         @media (prefers-reduced-motion: reduce) {
           .svc-path, .svc-pulse-dot, .svc-node, .svc-ring, .svc-dot, .svc-panel,
-          .svc-packet-1, .svc-packet-2, .svc-packet-3 { animation: none; }
+          .svc-packet-1, .svc-packet-2, .svc-packet-3, .svc-scroll-hint { animation: none; }
           .svc-layout { transform: none; }
         }
       `}</style>

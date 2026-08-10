@@ -2,9 +2,9 @@ import { ArrowRight, ChevronDown } from 'lucide-react'
 
 export default function Hero() {
   const stats = [
-    { num: '+53', label: 'negócios atendidos' },
-    { num: '2.2×', label: 'crescimento médio' },
-    { num: '100%', label: 'personalizado' },
+    { num: '+53', label: 'Negócios atendidos' },
+    { num: '2.2×', label: 'Crescimento médio' },
+    { num: '100%', label: 'Personalizado' },
     { num: '4.9 / 5', label: 'Notas em avaliações' },
   ]
 
@@ -41,7 +41,7 @@ export default function Hero() {
       >
         {/* Eyebrow */}
         <p
-          className="animate-fade-up"
+          className="animate-fade-up hero-eyebrow"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -62,10 +62,10 @@ export default function Hero() {
         </p>
 
         {/* Headline */}
-        <h1 className="display-title animate-fade-up delay-100" style={{ fontSize: 'clamp(3.2rem, 7.5vw, 6.8rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: 'var(--hero-text)', marginBottom: '6px' }}>
+        <h1 className="display-title hero-title animate-fade-up delay-100" style={{ fontSize: 'clamp(3.2rem, 7.5vw, 6.8rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: 'var(--hero-text)', marginBottom: '6px' }}>
           Seu empreendimento está travado?
         </h1>
-        <h1 className="display-title animate-fade-up delay-200" style={{ fontSize: 'clamp(3.2rem, 7.5vw, 6.8rem)', lineHeight: 1.05, letterSpacing: '-0.03em', marginBottom: '44px' }}>
+        <h1 className="display-title hero-title animate-fade-up delay-200" style={{ fontSize: 'clamp(3.2rem, 7.5vw, 6.8rem)', lineHeight: 1.05, letterSpacing: '-0.03em', marginBottom: '44px' }}>
           <em style={{ fontStyle: 'italic', color: 'var(--hero-blue-light)' }}>
             A gente destrava o crescimento.
           </em>
@@ -99,7 +99,7 @@ export default function Hero() {
 
         {/* Stats row */}
         <div
-          className="animate-fade-up delay-700"
+          className="animate-fade-up delay-700 hero-stats-row"
           style={{
             display: 'flex',
             gap: '56px',
@@ -113,10 +113,10 @@ export default function Hero() {
         >
           {stats.map(s => (
             <div key={s.label}>
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '2.2rem', color: 'var(--hero-blue-light)', lineHeight: 1 }}>
+              <p className="hero-stat-num" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '2.2rem', color: 'var(--hero-blue-light)', lineHeight: 1 }}>
                 {s.num}
               </p>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--hero-text-muted)', marginTop: '4px', letterSpacing: '0.05em' }}>
+              <p className="hero-stat-label" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--hero-text-muted)', marginTop: '4px', letterSpacing: '0.05em' }}>
                 {s.label}
               </p>
             </div>
@@ -182,6 +182,16 @@ export default function Hero() {
           transform: translateY(-1px);
         }
 
+        @media (max-width: 480px) {
+          .hero-title { font-size: clamp(1.9rem, 8.5vw, 2.6rem) !important; }
+        }
+
+        @media (min-width: 769px) {
+          .hero-eyebrow { padding: 10px 26px !important; font-size: 0.8rem !important; }
+          .hero-stat-num { font-size: 2.6rem !important; }
+          .hero-stat-label { font-size: 0.88rem !important; }
+          .hero-stats-row { gap: 72px !important; }
+        }
       `}</style>
     </section>
   )

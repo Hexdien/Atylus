@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const testimonials = [
@@ -40,8 +40,17 @@ export default function Testimonials() {
 
   const goTo = i => setActive((i + testimonials.length) % testimonials.length)
 
+  // Auto-advance; any manual navigation (dots/arrows) changes `active`,
+  // which restarts this effect and resets the timer naturally.
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActive(a => (a + 1) % testimonials.length)
+    }, 6000)
+    return () => clearInterval(id)
+  }, [active])
+
   return (
-    <section id="depoimentos" style={{ background: '#f8f9fb', padding: '72px 40px' }}>
+    <section id="depoimentos" className="testimonials" style={{ background: '#f8f9fb', padding: '72px 40px' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
         <p className="section-label" style={{ marginBottom: '14px' }}>Quem já transformou</p>
         <h2 className="display-title" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.8rem)', color: 'var(--color-ink)', marginBottom: '36px' }}>
@@ -175,6 +184,10 @@ export default function Testimonials() {
 
         @media (prefers-reduced-motion: reduce) {
           .test-panel { animation: none; }
+        }
+
+        @media (max-width: 768px) {
+          .testimonials { padding: 32px 24px !important; }
         }
       `}</style>
     </section>

@@ -13,7 +13,7 @@ export default function Contact() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [form, setForm] = useState({ nome: '', negocio: '', whatsapp: '', interesse: '', mensagem: '' })
-  const contactPhone = '5521964699116'
+  const contactPhone = '5521973158363'
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -85,7 +85,7 @@ export default function Contact() {
           </div>
 
           {[
-            { label: 'WhatsApp', value: '(21) 96469-9116' },
+            { label: 'WhatsApp', value: '(21) 97315-8363' },
             { label: 'Email', value: 'contato@atylus.com.br' },
             { label: 'Atendimento', value: 'Seg–Sex, 9h às 18h' },
           ].map(item => (
@@ -143,7 +143,7 @@ export default function Contact() {
                   Interesse principal
                 </label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                  {['Consultoria Delivery', 'Sistemas', 'Site / Digital', 'Tudo!'].map(opt => (
+                  {['Consultoria Delivery', 'Sistemas', 'Site / Digital'].map(opt => (
                     <button
                       key={opt}
                       type="button"
@@ -177,7 +177,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="btn-primary"
+                className="btn-primary contact-submit"
                 disabled={loading}
                 style={{ alignSelf: 'flex-start', marginTop: '8px', opacity: loading ? 0.65 : 1 }}
               >
@@ -265,6 +265,10 @@ export default function Contact() {
 
         @media (max-width: 768px) {
           #contato > div { grid-template-columns: 1fr !important; }
+        }
+
+        @media (min-width: 769px) {
+          .contact-submit { border-radius: 90px 10px 90px 10px !important; }
         }
       `}</style>
     </section>

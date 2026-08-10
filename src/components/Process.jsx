@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import { Search, Compass, Zap, TrendingUp } from 'lucide-react'
 
 const steps = [
-  { num: '01', icon: Search, title: 'Clareza Total, Sem Achismo', description: 'Mapeamos exatamente onde seu negócio está perdendo dinheiro e tempo — pra agir no que realmente importa.' },
+  { num: '01', icon: Search, title: 'Clareza Total, Sem Achismo', description: 'Mapeamos exatamente onde seu empreendimento está perdendo dinheiro e tempo, para agir no que realmente importa.' },
   { num: '02', icon: Compass, title: 'Um Plano Feito Pra Gerar Resultado', description: 'Nada de fórmula pronta. Priorizamos as ações com retorno mais rápido e o menor risco pro seu bolso.' },
-  { num: '03', icon: Zap, title: 'Mais Agilidade no Seu Dia a Dia', description: 'Colocamos tudo em prática ao seu lado — sem travar sua operação, sem depender de você entender de tecnologia.' },
+  { num: '03', icon: Zap, title: 'Mais Agilidade no Seu Dia a Dia', description: 'Colocamos tudo em prática ao seu lado, sem travar sua operação e sem depender de você entender de tecnologia.' },
   { num: '04', icon: TrendingUp, title: 'Segurança de Ver o Retorno Acontecer', description: 'Acompanhamos métricas reais e ajustamos o que for preciso, pra você ter certeza de que o investimento está voltando.' },
 ]
 
@@ -21,7 +21,7 @@ export default function Process() {
   }, [])
 
   return (
-    <section id="processo" style={{ padding: '80px 40px', background: 'linear-gradient(180deg, #062b5c 0%, #062b5c 78%, #bfe0fb 100%)', borderRadius: '20px', position: 'relative', overflow: 'hidden' }}>
+    <section id="processo" style={{ padding: '80px 40px', background: '#062b5c', borderRadius: '20px', position: 'relative', overflow: 'hidden' }}>
       {/* Ambient blobs */}
       <div
         className="proc-float"
@@ -68,7 +68,7 @@ export default function Process() {
             </h2>
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 'larger', fontWeight: 300, color: 'rgba(245,242,238,0.5)', maxWidth: '320px', lineHeight: 1.8 }}>
-            Um processo claro e direto. Sem enrolação, sem jargão — só o que importa para o seu negócio crescer.
+            Um processo claro e direto. Sem enrolação, sem jargão. Só o que importa para o seu empreendimento crescer.
           </p>
         </div>
 
@@ -187,6 +187,19 @@ export default function Process() {
 
         @media (prefers-reduced-motion: reduce) {
           .proc-float { animation: none; }
+        }
+
+        @media (max-width: 768px) {
+          /* Icon lights up as soon as the card scrolls into view — no hover on touch devices */
+          .proc-card.visible .proc-icon-badge { background: #0158AD; }
+          .proc-card.visible .proc-icon-badge svg { stroke: #f4ede2; }
+
+          /* Card sits clearly above the ambient glow, guaranteeing legibility */
+          .proc-card { position: relative; z-index: 1; }
+          .proc-card-inner { background: rgba(244,237,226,0.94); }
+          .proc-title, .proc-desc { color: #0f0e0d; }
+          .proc-desc { color: rgba(15,14,13,0.68); }
+          .proc-watermark { color: #0158AD; opacity: 0.06; }
         }
       `}</style>
     </section>

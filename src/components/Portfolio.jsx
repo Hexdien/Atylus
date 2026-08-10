@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 
 const resultadoImg = `${import.meta.env.BASE_URL}resultado.png`
 const automacaoImg = `${import.meta.env.BASE_URL}automação.png`
-const autoridadeImg = `${import.meta.env.BASE_URL}autoridade.png`
+const revenueImg = `${import.meta.env.BASE_URL}Revenue-bro.png`
 
 const cases = [
   {
@@ -19,19 +19,19 @@ const cases = [
   {
     key: 'sistemas',
     client: 'Operação de médio porte com processos manuais',
-    metric: { value: 68, suffix: '%', label: 'menos retrabalho manual' },
+    metric: { value: 68, suffix: '%', label: 'Menos retrabalho manual' },
     image: automacaoImg,
     imageAlt: 'Painel de automação e servidores organizados',
-    problem: 'Processos manuais geravam erro constante, retrabalho e decisões tomadas sem dado confiável.',
+    problem: 'Processos manuais geravam erros constantes, retrabalho e decisões tomadas sem dados confiáveis.',
     strategy: 'Automatizamos os fluxos críticos e centralizamos os números num só lugar, sem depender de planilhas soltas.',
     result: 'Menos retrabalho manual, decisões mais rápidas e uma operação que roda sem supervisão constante.',
   },
   {
     key: 'digital',
     client: 'Prestador de serviços sem presença digital',
-    metric: { value: 240, suffix: '%', label: 'mais visibilidade online' },
-    image: autoridadeImg,
-    imageAlt: 'Site institucional com foco em credibilidade',
+    metric: { image: true, label: 'Aumento de visibilidade online' },
+    image: revenueImg,
+    imageAlt: 'Ilustração representando crescimento de receita e visibilidade online',
     problem: 'Presença digital amadora ou inexistente, perdendo clientes pra concorrentes com melhor primeira impressão.',
     strategy: 'Construímos um site institucional com foco em credibilidade e um caminho direto pro contato via WhatsApp.',
     result: 'Muito mais visibilidade online, com visitantes convertendo em contato real.',
@@ -78,6 +78,7 @@ export default function Portfolio() {
 
   // Runs every time the active case changes, so the count-up replays on every view
   useEffect(() => {
+    if (cases[active].metric.image) return
     const token = ++animTokenRef.current
     animateCounter(
       counterRefsDesktop.current[active],
@@ -94,7 +95,7 @@ export default function Portfolio() {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible')
           const idx = Number(entry.target.dataset.index)
-          if (!countedMobileRef.current[idx]) {
+          if (!countedMobileRef.current[idx] && !cases[idx].metric.image) {
             countedMobileRef.current[idx] = true
             animateCounter(counterRefsMobile.current[idx], cases[idx].metric.value)
           }
@@ -181,9 +182,11 @@ export default function Portfolio() {
 
             <div key={current.key} className="port-fade">
               <p className="port-client">{current.client}</p>
-              <div className="port-number">
-                <span ref={el => counterRefsDesktop.current[active] = el}>0</span>{current.metric.suffix}
-              </div>
+              {!current.metric.image && (
+                <div className="port-number">
+                  <span ref={el => counterRefsDesktop.current[active] = el}>0</span>{current.metric.suffix}
+                </div>
+              )}
               <p className="port-number-label">{current.metric.label}</p>
 
               <div className="port-body">
@@ -239,9 +242,11 @@ export default function Portfolio() {
           >
             <div style={{ maxWidth: '600px', margin: '0 auto', padding: '0 24px' }}>
               <p className="port-client">{c.client}</p>
-              <div className="port-number">
-                <span ref={el => counterRefsMobile.current[i] = el}>0</span>{c.metric.suffix}
-              </div>
+              {!c.metric.image && (
+                <div className="port-number">
+                  <span ref={el => counterRefsMobile.current[i] = el}>0</span>{c.metric.suffix}
+                </div>
+              )}
               <p className="port-number-label">{c.metric.label}</p>
 
               <div className="port-visual" style={{ marginBottom: '28px' }}>
@@ -295,6 +300,8 @@ export default function Portfolio() {
           margin-bottom: 12px;
         }
         .port-number {
+          display: flex;
+          align-items: center;
           font-family: var(--font-display);
           font-weight: 900;
           font-size: clamp(3.8rem, 8.5vw, 7rem);
@@ -406,7 +413,7 @@ export default function Portfolio() {
 
         @media (max-width: 900px) {
           .port-track { display: none; }
-          .port-mobile { display: block; padding: 40px 0 80px; }
+          .port-mobile { display: block; padding: 40px 0 40px; }
           .port-mobile-case { padding: 56px 0; border-top: 1px solid rgba(15,14,13,0.06); }
           .port-mobile-case:first-child { border-top: none; }
           .port-body { grid-template-columns: 1fr; gap: 32px; }

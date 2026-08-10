@@ -2,9 +2,9 @@ export default function Footer() {
 
   const logoUrl = `${import.meta.env.BASE_URL}logo-navbar-negative.png`
   return (
-    <footer style={{ background: '#241510', padding: '60px 40px 40px' }}>
+    <footer style={{ background: '#000000', padding: '60px 40px 40px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '60px', flexWrap: 'wrap', gap: 32 }}>
+        <div className="footer-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '60px', flexWrap: 'wrap', gap: 32 }}>
           <div>
             <p>
               <img 
@@ -14,7 +14,8 @@ export default function Footer() {
               />
             </p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', fontWeight: 300, color: 'rgba(245,242,238,0.4)', maxWidth: '280px', lineHeight: 1.8 }}>
-              Consultoria, sistemas e soluções digitais para negócios que querem crescer de verdade.
+              Consultoria, sistemas e soluções digitais.<br />
+              Para empreendimentos que querem crescer de verdade.
             </p>
           </div>
 
@@ -51,6 +52,16 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 769px) {
+          .footer-top {
+            justify-content: center !important;
+            gap: 140px !important;
+            margin-bottom: 48px !important;
+          }
+        }
+      `}</style>
     </footer>
   )
 }
