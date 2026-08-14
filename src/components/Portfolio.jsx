@@ -62,18 +62,46 @@ export default function Portfolio() {
   const countedMobileRef = useRef([])
   const animTokenRef = useRef(0)
 
-  // Desktop: which case is active, driven by scroll position
+  // Desktop: which case is active, driven directly by scroll position — robust
+  // against fast scroll jumps skipping over a trigger zone (unlike a
+  // threshold-based IntersectionObserver, which can miss a crossing entirely
+  // if the target enters and exits the threshold between two checked frames).
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActive(Number(entry.target.dataset.index))
+    let ticking = false
+
+    const update = () => {
+      ticking = false
+      if (!triggerRefs.current.length) return
+      const viewportCenter = window.innerHeight / 2
+      let closest = 0
+      let closestDist = Infinity
+      triggerRefs.current.forEach((el, i) => {
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const center = rect.top + rect.height / 2
+        const dist = Math.abs(center - viewportCenter)
+        if (dist < closestDist) {
+          closestDist = dist
+          closest = i
         }
-      }),
-      { threshold: 0.5 }
-    )
-    triggerRefs.current.forEach(r => r && observer.observe(r))
-    return () => observer.disconnect()
+      })
+      setActive(prev => (prev === closest ? prev : closest))
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // Runs every time the active case changes, so the count-up replays on every view
@@ -163,13 +191,13 @@ export default function Portfolio() {
       </div>
 
       {/* Desktop / tablet — cinematic scroll track, one case fills the screen at a time */}
-      <div className="port-track" style={{ position: 'relative', height: `${cases.length * 100}vh`, marginTop: '40px' }}>
+      <div className="port-track" style={{ position: 'relative', height: `${cases.length * 65}vh`, marginTop: '40px' }}>
         {cases.map((c, i) => (
           <div
             key={c.key}
             ref={el => triggerRefs.current[i] = el}
             data-index={i}
-            style={{ position: 'absolute', top: `${i * 100}vh`, left: 0, width: '100%', height: '100vh', pointerEvents: 'none' }}
+            style={{ position: 'absolute', top: `${i * 65}vh`, left: 0, width: '100%', height: '65vh', pointerEvents: 'none' }}
           />
         ))}
 

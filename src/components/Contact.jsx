@@ -263,12 +263,14 @@ export default function Contact() {
           transform: scale(1.03);
         }
 
-        @media (max-width: 768px) {
-          #contato > div { grid-template-columns: 1fr !important; }
+        .contact-submit {
+          border-radius: 90px 10px 90px 10px !important;
+          padding: 10px 24px !important;
+          font-size: 0.72rem !important;
         }
 
-        @media (min-width: 769px) {
-          .contact-submit { border-radius: 90px 10px 90px 10px !important; }
+        @media (max-width: 768px) {
+          #contato > div { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

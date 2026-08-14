@@ -124,7 +124,7 @@ export default function Navbar() {
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255,255,255,0.25);
             padding: 10px 20px;
-            border-radius: 999px;
+            border-radius: 90px 10px 90px 10px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.12);
           }
         }
