@@ -206,7 +206,7 @@ export default function Portfolio() {
           className={`port-sticky port-theme-${current.key}`}
           style={{ position: 'sticky', top: 0, height: '100vh' }}
         >
-          <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 40px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div className="port-content-wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '88px 40px 40px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box' }}>
 
             <div key={current.key} className="port-fade">
               <p className="port-client">{current.client}</p>
@@ -445,6 +445,21 @@ export default function Portfolio() {
           .port-mobile-case { padding: 56px 0; border-top: 1px solid rgba(15,14,13,0.06); }
           .port-mobile-case:first-child { border-top: none; }
           .port-body { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        /* Telas curtas (tablets/notebooks, ex.: 1024x600) — evita que o conteúdo
+           centralizado fique escondido atrás do header fixo. */
+        @media (min-width: 901px) and (max-height: 720px) {
+          .port-content-wrap {
+            justify-content: flex-start !important;
+            padding-top: 88px !important;
+          }
+          .port-number { font-size: clamp(2.4rem, 6vw, 4rem) !important; }
+          .port-number-label { margin-bottom: 20px !important; }
+          .port-image { height: 260px !important; }
+          .port-body { gap: 32px !important; }
+          .port-story-block { margin-bottom: 12px !important; }
+          .port-story-block p { font-size: 0.94rem !important; line-height: 1.55 !important; }
         }
 
         @media (prefers-reduced-motion: reduce) {
