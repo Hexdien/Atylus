@@ -20,13 +20,23 @@ export default function Hero() {
         justifyContent: 'flex-start',
         padding: '140px 40px 80px',
         position: 'relative',
-        overflow: 'hidden',
         backgroundColor: 'var(--hero-bg-top)',
-        backgroundImage: `linear-gradient(180deg, rgba(6,43,92,0.75) 0%, rgba(74,47,34,0.65) 100%), url(${heroBg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
       }}
     >
+      {/* Fundo do tamanho da tela (não da seção, que pode ser mais alta), fixo durante a rolagem do hero */}
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
+        <div
+          style={{
+            position: 'sticky',
+            top: 0,
+            height: '100vh',
+            backgroundImage: `linear-gradient(180deg, rgba(6,43,92,0.75) 0%, rgba(74,47,34,0.65) 100%), url(${heroBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+      </div>
+
       <div
         style={{
           maxWidth: '820px',
